@@ -58,4 +58,4 @@ Key rules:
 
 ## CI
 
-`.github/workflows/build.yml`: the Linux job runs fmt, build, clippy (`-D warnings`), `cargo audit` (via `taiki-e/install-action`), `cargo doc` (with `RUSTDOCFLAGS=-D warnings`), and tests under `xvfb-run` (`--locked`); the macOS and Windows jobs only build and test. All jobs use sccache, falling back to uncached builds if it fails to start. A separate `zizmor` job lints the workflows. Dependencies (cargo + GitHub Actions) are kept current via `.github/dependabot.yml` (10-day cooldown).
+`.github/workflows/build.yml`: the Linux job runs fmt, build, clippy (`-D warnings`), `cargo audit` (via `taiki-e/install-action`), `cargo doc` (with `RUSTDOCFLAGS=-D warnings`), tests under `xvfb-run` (`--locked`), and `cargo-semver-checks`; the macOS and Windows jobs only build and test. All jobs use sccache, falling back to uncached builds if it fails to start. A separate `zizmor` job lints the workflows. Dependencies (cargo + GitHub Actions) are kept current via `.github/dependabot.yml` (10-day cooldown).
