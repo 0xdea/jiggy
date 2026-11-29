@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.1] - 2026-11-30
 
+### Added
+
+- Enable semver-checks in CI.
+
 ### Changed
 
 - Enable Cargo lints and fail CI on their warnings.
