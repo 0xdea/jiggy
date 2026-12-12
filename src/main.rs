@@ -18,7 +18,7 @@ const DEFAULT_CHECK_INTERVAL: u64 = 60;
 
 fn main() -> ExitCode {
     eprintln!("{PROGRAM} {VERSION} - Minimalistic cross-platform mouse jiggler tool");
-    eprintln!("Copyright (c) 2025-2026 {AUTHORS}");
+    eprintln!("Copyright (c) 2025-2027 {AUTHORS}");
     eprintln!();
 
     // Parse command line arguments.
