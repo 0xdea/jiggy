@@ -28,6 +28,7 @@ use spinners::{Spinner, Spinners};
 pub fn run(interval: Duration) -> Result<!, Box<dyn error::Error>> {
     // On Linux, `mouse-rs` doesn't check whether libxdo could open the X
     // display, and crashes on first use if it couldn't: fail cleanly instead.
+    // See https://github.com/AltF02/mouse-rs/issues/28.
     #[cfg(target_os = "linux")]
     if env::var_os("DISPLAY").is_none_or(|display| display.is_empty()) {
         return Err("no X display available (DISPLAY is not set)".into());

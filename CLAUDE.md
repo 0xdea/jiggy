@@ -42,7 +42,7 @@ cargo audit
 
 ## Platform Notes
 
-- **Linux:** requires `libxdo-dev`; CI runs tests under `xvfb-run` for headless display. `mouse-rs` 0.4.2 doesn't check whether libxdo could open the X display (`Mouse::new()` can't fail) and segfaults on first use when it couldn't, so `run()` checks `DISPLAY` before creating the `Mouse`. A `DISPLAY` that is set but unreachable still crashes; this is deliberately not handled (it would mean calling `XOpenDisplay` directly)
+- **Linux:** requires `libxdo-dev`; CI runs tests under `xvfb-run` for headless display. `mouse-rs` 0.4.2 doesn't check whether libxdo could open the X display (`Mouse::new()` can't fail) and segfaults on first use when it couldn't, so `run()` checks `DISPLAY` before creating the `Mouse` (reported upstream as [AltF02/mouse-rs#28](https://github.com/AltF02/mouse-rs/issues/28); drop the check once a fixed release is out). A `DISPLAY` that is set but unreachable still crashes; this is deliberately not handled (it would mean calling `XOpenDisplay` directly)
 - **macOS:** terminal app needs Accessibility permissions
 - **Windows:** no extra dependencies
 
