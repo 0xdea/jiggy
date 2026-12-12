@@ -30,18 +30,19 @@ cargo audit
 
 **Jiggy** is a single-binary Rust crate — a cross-platform mouse jiggler that keeps systems awake by detecting idle mouse position and performing minimal mouse movements. Designed to prevent "away" status in apps like Microsoft Teams.
 
-**Two source files:**
+**Two source files, plus integration tests:**
 
 - `src/main.rs` — CLI entry point: parses the optional interval-in-seconds argument, prints package metadata, calls `jiggy::run()`
 - `src/lib.rs` — Core logic: `run(interval)` event loop (returns `Result<!, Box<dyn Error>>`: it only returns on error) + private `is_same_position()` and `jiggle_and_scroll()` helpers
+- `tests/main.rs` — Runs the `jiggy` binary as a subprocess (currently: the missing-display error on Linux)
 
-**`run(interval: Duration)`** polls mouse position on each tick. If the position is unchanged since the last tick (checked by `is_same_position()`), it calls `jiggle_and_scroll()`, which moves the cursor +1px and back, then sends a zero-delta wheel scroll. A Ctrl+C handler (via `ctrlc`) stops the spinner with a farewell message and terminates the process via `process::exit(0)`.
+**`run(interval: Duration)`** first, on Linux only, returns an error if `DISPLAY` is unset or empty (see Platform Notes). It then polls mouse position on each tick. If the position is unchanged since the last tick (checked by `is_same_position()`), it calls `jiggle_and_scroll()`, which moves the cursor +1px and back, then sends a zero-delta wheel scroll. A Ctrl+C handler (via `ctrlc`) stops the spinner with a farewell message and terminates the process via `process::exit(0)`.
 
 **Dependencies:** `mouse-rs` (cross-platform mouse control), `spinners` (terminal UX), `ctrlc` (signal handling).
 
 ## Platform Notes
 
-- **Linux:** requires `libxdo-dev`; CI runs tests under `xvfb-run` for headless display
+- **Linux:** requires `libxdo-dev`; CI runs tests under `xvfb-run` for headless display. `mouse-rs` 0.4.2 doesn't check whether libxdo could open the X display (`Mouse::new()` can't fail) and segfaults on first use when it couldn't, so `run()` checks `DISPLAY` before creating the `Mouse`. A `DISPLAY` that is set but unreachable still crashes; this is deliberately not handled (it would mean calling `XOpenDisplay` directly)
 - **macOS:** terminal app needs Accessibility permissions
 - **Windows:** no extra dependencies
 

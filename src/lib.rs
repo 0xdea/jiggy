@@ -3,6 +3,8 @@
 #![cfg_attr(doc, doc = include_str!("../README.md"))]
 #![doc(html_logo_url = "https://raw.githubusercontent.com/0xdea/jiggy/master/.img/logo.png")]
 
+#[cfg(target_os = "linux")]
+use std::env;
 use std::time::Duration;
 use std::{error, process, thread};
 
@@ -15,14 +17,22 @@ use spinners::{Spinner, Spinners};
 ///
 /// # Errors
 ///
-/// Returns an error if the mouse position can't be read, the mouse can't be
-/// moved or scrolled, or the Ctrl+C handler can't be installed.
+/// Returns an error if no X display is available (on Linux), the mouse
+/// position can't be read, the mouse can't be moved or scrolled, or the Ctrl+C
+/// handler can't be installed.
 #[expect(clippy::non_ascii_literal, reason = "this is fine 🔥")]
 #[expect(
     clippy::exit,
     reason = "the process is terminated by the signal handler"
 )]
 pub fn run(interval: Duration) -> Result<!, Box<dyn error::Error>> {
+    // On Linux, `mouse-rs` doesn't check whether libxdo could open the X
+    // display, and crashes on first use if it couldn't: fail cleanly instead.
+    #[cfg(target_os = "linux")]
+    if env::var_os("DISPLAY").is_none_or(|display| display.is_empty()) {
+        return Err("no X display available (DISPLAY is not set)".into());
+    }
+
     let mouse = Mouse::new();
     let mut old_position = mouse.get_position()?;
 
