@@ -1,6 +1,9 @@
 //! Integration tests for the `jiggy` binary.
+//!
+//! They only cover Linux-specific behavior, so they're only built on Linux.
 
 #[cfg(test)]
+#[cfg(target_os = "linux")]
 mod tests {
     use std::process::Command;
     use std::str;
@@ -9,7 +12,6 @@ mod tests {
     const BIN: &str = env!("CARGO_BIN_EXE_jiggy");
 
     #[test]
-    #[cfg(target_os = "linux")]
     fn missing_display_is_reported_as_an_error() {
         for display in [None, Some("")] {
             let mut command = Command::new(BIN);
