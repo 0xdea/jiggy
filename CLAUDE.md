@@ -59,4 +59,8 @@ Key rules:
 
 ## CI
 
-`.github/workflows/build.yml`: the Linux job runs fmt, build, clippy (`-D warnings`), `cargo audit` (via `taiki-e/install-action`), `cargo doc` (with `RUSTDOCFLAGS=-D warnings`), tests under `xvfb-run` (`--locked`), and `cargo-semver-checks`; the macOS and Windows jobs only build and test. All jobs use sccache, falling back to uncached builds if it fails to start. A separate `zizmor` job lints the workflows. Dependencies (cargo + GitHub Actions) are kept current via `.github/dependabot.yml` (10-day cooldown).
+`.github/workflows/build.yml`: the Linux job runs fmt, build, clippy (`-D warnings`), `cargo audit` (via `taiki-e/install-action`), `cargo doc` (with `RUSTDOCFLAGS=-D warnings`), tests under `xvfb-run` (`--locked`), and `cargo-semver-checks`; the macOS and Windows jobs only build and test. All jobs use sccache, falling back to uncached builds if it fails to start. A separate `zizmor` job lints the workflows.
+
+`.github/workflows/release.yml`: on `v*` tags, builds release binaries for Linux, macOS, and Windows (x86_64 and aarch64), packages them as `jiggy-<os>-<arch>.tar.gz` (Linux and macOS, to keep the executable bit) or `.zip` (Windows, which opens it natively), and publishes them in a GitHub Release. A manual run (`gh workflow run release.yml -f tag=vX.Y.Z`) builds an existing tag and adds the binaries to its release without touching the release notes. Unlike the raptor-rust-template workflow, Linux binaries are built natively on `ubuntu-22.04` and `ubuntu-22.04-arm` rather than with `cross`, because jiggy links against libxdo, which the `cross` images don't provide; Ubuntu 22.04 sets the binaries' glibc baseline (2.35), which the README documents.
+
+Dependencies (cargo + GitHub Actions) are kept current via `.github/dependabot.yml` (10-day cooldown).

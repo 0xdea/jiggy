@@ -35,7 +35,15 @@ from home."_
 
 ## Installing
 
-The easiest way to get the latest release is via [crates.io](https://crates.io/crates/jiggy):
+The easiest way to get the latest release is to download a pre-built binary for Linux, macOS, or Windows (x86_64
+or aarch64) from the [releases page](https://github.com/0xdea/jiggy/releases/latest).
+
+> [!NOTE]
+> On Linux, the pre-built binaries require glibc 2.35 or later (e.g., Ubuntu 22.04 or Debian 12) and the libxdo
+> library (the `libxdo3` package on Debian and Ubuntu). On macOS, they aren't signed, so you need to remove the
+> quarantine attribute with `xattr -d com.apple.quarantine jiggy` before running them.
+
+Alternatively, you can build the latest release via [crates.io](https://crates.io/crates/jiggy):
 
 ```sh
 cargo install jiggy --locked
