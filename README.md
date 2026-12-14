@@ -36,7 +36,10 @@ from home."_
 ## Installing
 
 The easiest way to get the latest release is to download a pre-built binary for Linux, macOS, or Windows (x86_64
-or aarch64) from the [releases page](https://github.com/0xdea/jiggy/releases/latest).
+or aarch64) from the [releases page](https://github.com/0xdea/jiggy/releases/latest). Pick the archive that matches
+your system: `darwin-aarch64` for Apple Silicon Macs, `darwin-x86_64` for Intel Macs, `windows-x86_64` for most
+Windows PCs, `windows-aarch64` for Windows on ARM, and `linux-x86_64` or `linux-aarch64` for Linux (check with
+`uname -m`).
 
 > [!NOTE]
 > On Linux, the pre-built binaries require glibc 2.35 or later (e.g., Ubuntu 22.04 or Debian 12) and the libxdo
