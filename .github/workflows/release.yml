@@ -60,7 +60,7 @@ jobs:
           ref: ${{ inputs.tag || github.ref }}
           persist-credentials: false
       - name: toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           target: ${{ matrix.target }}
           cache: false
@@ -107,7 +107,7 @@ jobs:
         with:
           merge-multiple: true
       - name: publish # zizmor: ignore[superfluous-actions]
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
         with:
           tag_name: ${{ inputs.tag || github.ref_name }}
           files: "jiggy-*"
